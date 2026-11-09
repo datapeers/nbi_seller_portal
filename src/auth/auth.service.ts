@@ -97,10 +97,18 @@ export class AuthService {
     };
   }
 
+  private verifyRefreshToken(token: string) {
+    try {
+      return this.jwtService.verify(token, {
+        secret: process.env.SECRET_SEED,
+      });
+    } catch {
+      throw new UnauthorizedException('Token inválido');
+    }
+  }
+
   async refresh(token: string) {
-    const payload = this.jwtService.verify(token, {
-      secret: process.env.SECRET_SEED,
-    });
+    const payload = this.verifyRefreshToken(token);
     const user = await this.getUserByName(payload.username);
 
     const payload2 = { username: user.user.name, sub: user.user.id };
@@ -115,11 +123,12 @@ export class AuthService {
   }
 
   async refreshOtp(token: string) {
-    const payload = this.jwtService.verify(token, {
-      secret: process.env.SECRET_SEED,
-    });
+    const payload = this.verifyRefreshToken(token);
 
-    const role = await this.sellerService.findRoleByCode(+payload.sub);
+    const code = +payload.sub;
+    const role = Number.isInteger(code)
+      ? await this.sellerService.findRoleByCode(code)
+      : null;
     if (!role) {
       throw new UnauthorizedException('Token inválido');
     }
