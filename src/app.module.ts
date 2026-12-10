@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SellersModule } from './sellers/sellers.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { OrderReviewsModule } from './order-reviews/order-reviews.module';
 import { QueryModule } from './query/query.module';
 import { PiersModule } from './piers/piers.module';
 import { CashFlowVersionsModule } from './cash-flow-versions/cash-flow-versions.module';
@@ -68,6 +69,7 @@ import { UnsoldPoModule } from './unsold-po/unsold-po.module';
     AuthModule,
     SellersModule,
     DashboardModule,
+    OrderReviewsModule,
     PiersModule,
     CashFlowVersionsModule,
     RefreshDashboardModule,
