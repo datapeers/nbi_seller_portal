@@ -10,6 +10,7 @@ import { OrderReviewsModule } from './order-reviews/order-reviews.module';
 import { QueryModule } from './query/query.module';
 import { PiersModule } from './piers/piers.module';
 import { CashFlowVersionsModule } from './cash-flow-versions/cash-flow-versions.module';
+import { ArCollectionNotesModule } from './ar-collection-notes/ar-collection-notes.module';
 import { RefreshDashboardModule } from './refresh-dashboard/refresh-dashboard.module';
 import { CashflowNbiAlimentosModule } from './cashflow-nbi-alimentos/cashflow-nbi-alimentos.module';
 import { CashflowNorthernModule } from './cashflow-northern/cashflow-northern.module';
@@ -72,6 +73,7 @@ import { UnsoldPoModule } from './unsold-po/unsold-po.module';
     OrderReviewsModule,
     PiersModule,
     CashFlowVersionsModule,
+    ArCollectionNotesModule,
     RefreshDashboardModule,
     CashflowNbiAlimentosModule,
     CashflowNorthernModule,
