@@ -90,10 +90,9 @@ export class PoSellerAssignmentsService {
   }
 
   private async getTotalInventoryFromMssql(buyerCode: number, jobCode: string): Promise<number> {
-    const queryModel = await this.queryService.getQuery('Unsold PO By buyer');
-    if (!queryModel) {
-      throw new InternalServerErrorException('Named query "Unsold PO By buyer" not found');
-    }
+    const queryModel = await this.queryService.getQueryOrFail(
+      'Unsold PO By buyer',
+    );
 
     const runner = this.dataSource.createQueryRunner();
     await runner.connect();

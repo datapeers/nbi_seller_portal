@@ -91,7 +91,10 @@ export class AuthService {
     const user = authData.user.user;
 
     // Buscar el rol usando el code del usuario
-    const roleData = await this.sellerService.findRoleByCode(+user.code);
+    const userCode = Number(user.code);
+    const roleData = Number.isInteger(userCode)
+      ? await this.sellerService.findRoleByCode(userCode)
+      : null;
 
     return {
       ...authData,
@@ -121,7 +124,14 @@ export class AuthService {
       secret: process.env.SECRET_SEED,
     });
 
-    const role = await this.sellerService.findRoleByCode(+payload.sub);
+    // `sub` es el code numérico del rol en los tokens OTP/SSO. Los tokens del
+    // login normal traen un UUID, que al convertirlo daba NaN y rompía la query.
+    const code = Number(payload.sub);
+    if (!Number.isInteger(code)) {
+      throw new UnauthorizedException('Token inválido');
+    }
+
+    const role = await this.sellerService.findRoleByCode(code);
     if (!role) {
       throw new UnauthorizedException('Token inválido');
     }

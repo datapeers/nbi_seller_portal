@@ -114,7 +114,7 @@ export class UnsoldPoService {
 
   // Fetches SQL text from the query_model table (PostgreSQL) then runs it on MSSQL
   private async runMssqlNamedQuery(name: string, params: any[]): Promise<any[]> {
-    const queryModel = await this.queryService.getQuery(name);
+    const queryModel = await this.queryService.getQueryOrFail(name);
     const runner = this.mssqlDataSource.createQueryRunner();
     await runner.connect();
     try {
