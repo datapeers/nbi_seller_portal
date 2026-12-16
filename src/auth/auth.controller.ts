@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guard/local.guard';
 import { SendOtpDto } from './dto/send-otp.dto';
@@ -43,6 +43,7 @@ export class AuthController {
   }
 
   @Post('otp/refresh')
+  @HttpCode(200)
   async refreshOtp(@Body() body: any) {
     return this.authService.refreshOtp(body.refreshToken);
   }
