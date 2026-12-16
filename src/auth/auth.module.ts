@@ -8,7 +8,6 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { OtpCode } from './entities/otp-code.entity';
-import { NbiSsoService } from './nbi-sso.service';
 
 @Module({
   imports: [
@@ -26,7 +25,7 @@ import { NbiSsoService } from './nbi-sso.service';
     TypeOrmModule.forFeature([OtpCode], 'postgresConnection'),
     SellersModule,
   ],
-  providers: [AuthService, JwtStrategy, NbiSsoService],
+  providers: [AuthService, JwtStrategy],
   controllers: [AuthController],
 })
 export class AuthModule {}
